@@ -1,6 +1,6 @@
 # ResguardaIT.lat
 
-Sitio web de ResguardaIT construido con **Astro 5 + Tailwind CSS 4**, desplegado en **Cloudflare Pages**.
+Sitio web de ResguardaIT construido con **Astro 7 + Tailwind CSS 4**, desplegado en **Cloudflare Pages**.
 
 ---
 
@@ -34,13 +34,14 @@ resguardait/
 
 ## Desarrollo local
 
-Requiere Node 18 o superior.
+Requiere Node 22.
 
 ```bash
 npm install       # instala dependencias
 npm run dev       # servidor local en http://localhost:4321
 npm run build     # genera el sitio estático en dist/
 npm run preview   # previsualiza el build
+npm run check     # revisa los tipos
 ```
 
 ---
@@ -79,7 +80,7 @@ git push -u origin main
    | Framework preset | Astro |
    | Build command | `npm run build` |
    | Build output directory | `dist` |
-   | Node version | `20` (variable `NODE_VERSION`) |
+   | Node version | `22` (variable `NODE_VERSION`) |
 
 4. **Save and Deploy**
 

@@ -6,6 +6,9 @@ import { SITE, whatsapp } from '@/consts';
 
 // Clave desde variable de entorno WEB3FORMS_ACCESS_KEY (ver .env.example).
 const WEB3FORMS_ACCESS_KEY = import.meta.env.WEB3FORMS_ACCESS_KEY;
+if (import.meta.env.PROD && !WEB3FORMS_ACCESS_KEY) {
+  throw new Error('Falta WEB3FORMS_ACCESS_KEY: el formulario de contacto no funcionaría.');
+}
 
 const inputClass =
   'mt-1.5 block h-12 w-full rounded-md border border-[#8a94a8] bg-white px-3.5 outline-none focus:border-brand-deep focus:ring-2 focus:ring-brand/40';

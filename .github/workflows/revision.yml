@@ -1,0 +1,20 @@
+# Revisa tipos y compila en cada pull request. No publica nada.
+name: Revisión
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          WEB3FORMS_ACCESS_KEY: clave-de-prueba
