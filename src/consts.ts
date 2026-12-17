@@ -25,15 +25,14 @@ export const NAV = [
 ];
 
 /**
- * Datos del responsable para el aviso de privacidad. Mientras falte alguno, el aviso solo
- * se ve en desarrollo (npm run dev) y no sale en el sitio publicado.
+ * Responsable de los datos personales, para el aviso de privacidad. Este repositorio y el
+ * sitio son públicos: no escribir aquí un domicilio particular.
  */
 export const LEGAL = {
-  name: '', // nombre completo
-  address: '', // domicilio: calle, número, colonia, código postal, ciudad
+  name: 'Rubén Ramírez Arellano',
+  city: 'León, Guanajuato, México',
   updated: '17 de diciembre de 2026',
 };
-export const SHOW_PRIVACY = import.meta.env.DEV || Boolean(LEGAL.name && LEGAL.address);
 
 /**
  * Caso FOBIXER. Cambiar a true cuando el cliente autorice por escrito mostrarlo;

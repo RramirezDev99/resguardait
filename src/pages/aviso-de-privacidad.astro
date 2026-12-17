@@ -1,13 +1,7 @@
 ---
-/** Aviso de privacidad. Solo se publica cuando LEGAL (src/consts.ts) está completo. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHead from '@/components/PageHead.astro';
-import { LEGAL, SHOW_PRIVACY, SITE } from '@/consts';
-
-export const getStaticPaths = () => (SHOW_PRIVACY ? [{ params: { aviso: 'aviso-de-privacidad' } }] : []);
-
-const name = LEGAL.name || '[Falta: nombre completo]';
-const address = LEGAL.address || '[Falta: domicilio]';
+import { LEGAL, SITE } from '@/consts';
 ---
 
 <BaseLayout title="Aviso de privacidad" description="Cómo usa ResguardaIT los datos que compartes en este sitio.">
@@ -15,8 +9,9 @@ const address = LEGAL.address || '[Falta: domicilio]';
   <div class="wrap py-16 sm:py-20">
     <div class="prose-custom max-w-[44rem]">
       <p>
-        {name}, que opera con el nombre comercial {SITE.name} y domicilio en {address}, es responsable de los
-        datos personales que nos compartes.
+        {LEGAL.name}, que opera con el nombre comercial {SITE.name} en {LEGAL.city}, es responsable de los datos
+        personales que nos compartes. Si necesitas el domicilio para una notificación, pídelo
+        a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
       </p>
       <h2>Qué datos recibimos</h2>
       <p>
