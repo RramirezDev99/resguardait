@@ -70,7 +70,7 @@ El repositorio ya viene inicializado con el primer commit hecho.
 
    | Variable | Valor |
    |---|---|
-   | `NODE_VERSION` | `20` |
+   | `NODE_VERSION` | `22` |
 
 5. **Save and Deploy**. En ~1 minuto tendrás una URL tipo `resguardait.pages.dev`. Ábrela y verifica.
 
