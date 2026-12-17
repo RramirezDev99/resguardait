@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHead from '@/components/PageHead.astro';
 import Icon from '@/components/Icon.astro';
-import { SITE, whatsapp } from '@/consts';
+import { LEGAL, SITE, whatsapp } from '@/consts';
 
 // Clave desde variable de entorno WEB3FORMS_ACCESS_KEY (ver .env.example).
 const WEB3FORMS_ACCESS_KEY = import.meta.env.WEB3FORMS_ACCESS_KEY;
@@ -102,8 +102,9 @@ const inputClass =
             Enviar mensaje
           </button>
           <p class="sm:col-span-2 text-sm text-muted">
-            Usamos tus datos únicamente para responder tu consulta.
-            <a href="/aviso-de-privacidad/" class="link">Aviso de privacidad</a>.
+            {LEGAL.name} ({SITE.name}, {LEGAL.city}) usa estos datos para responderte y preparar tu propuesta.
+            Puedes limitar su uso escribiendo a {SITE.email}. Consulta
+            el <a href="/aviso-de-privacidad/" class="link">aviso de privacidad completo</a>.
           </p>
         </div>
       </form>

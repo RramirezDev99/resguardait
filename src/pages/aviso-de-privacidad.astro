@@ -1,43 +1,112 @@
 ---
+/**
+ * BORRADOR pendiente de revisión legal. Describe lo que el sitio hace de verdad: si el
+ * formulario de contacto cambia de campos o de proveedor, este texto debe cambiar también.
+ * Con LEGAL.draft en true (src/consts.ts) muestra la nota de borrador y no se indexa.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHead from '@/components/PageHead.astro';
 import { LEGAL, SITE } from '@/consts';
+
+const mail = `mailto:${SITE.email}`;
 ---
 
-<BaseLayout title="Aviso de privacidad" description="Cómo usa ResguardaIT los datos que compartes en este sitio.">
-  <PageHead title="Aviso de privacidad" />
+<BaseLayout
+  title="Aviso de privacidad"
+  description="Qué datos personales recibe ResguardaIT en este sitio, para qué los usa y cómo ejercer tus derechos ARCO."
+  noindex={LEGAL.draft}
+>
+  <PageHead
+    title="Aviso de privacidad"
+    text="Qué datos personales recibimos en este sitio, para qué los usamos y cómo puedes decidir sobre ellos."
+  />
   <div class="wrap py-16 sm:py-20">
     <div class="prose-custom max-w-[44rem]">
+      {
+        LEGAL.draft && (
+          <blockquote>
+            <strong>Borrador en revisión.</strong> Este aviso está pendiente de revisión legal y su texto puede
+            cambiar antes de la versión definitiva.
+          </blockquote>
+        )
+      }
+      <p>Última actualización: {LEGAL.updated}.</p>
+
+      <h2>Responsable</h2>
       <p>
         {LEGAL.name}, que opera con el nombre comercial {SITE.name} en {LEGAL.city}, es responsable de los datos
-        personales que nos compartes. Si necesitas el domicilio para una notificación, pídelo
-        a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        personales que recibe por este sitio y de su protección. También atiende personalmente las solicitudes
+        sobre ellos, en <a href={mail}>{SITE.email}</a>. Por ese medio puedes pedir el domicilio para
+        notificaciones.
       </p>
-      <h2>Qué datos recibimos</h2>
+
+      <h2>Datos que recibimos</h2>
+      <p>Solo los que escribes en el formulario de contacto:</p>
+      <ul>
+        <li>nombre, empresa y correo electrónico;</li>
+        <li>teléfono, si decides compartirlo;</li>
+        <li>el servicio que te interesa y el mensaje que escribas.</li>
+      </ul>
       <p>
-        Los que escribes en el formulario de contacto: nombre, empresa, correo, teléfono y mensaje. No pedimos
-        datos sensibles ni financieros; por favor no los incluyas.
+        No pedimos datos personales sensibles. Te pedimos no incluirlos en tu mensaje, ni tampoco contraseñas o
+        datos bancarios.
       </p>
+
       <h2>Para qué los usamos</h2>
+      <ul>
+        <li>Responder tu consulta y ponernos en contacto contigo.</li>
+        <li>Preparar la propuesta que nos pidas y darle seguimiento.</li>
+        <li>Prestar el servicio, si nos contratas.</li>
+      </ul>
       <p>
-        Para responder tu consulta, preparar una cotización y, si nos contratas, dar el servicio. No los usamos
-        para publicidad.
+        Todas son necesarias para atender lo que solicitas. No usamos tus datos para publicidad ni te
+        suscribimos a boletines.
       </p>
-      <h2>Quién más interviene</h2>
+
+      <h2>Proveedores y transferencias</h2>
       <p>
-        El formulario se envía por medio de Web3Forms y el sitio se aloja en Cloudflare. Ambos tratan los datos
-        por cuenta nuestra para prestar ese servicio. No vendemos tus datos ni los transferimos a otras personas,
-        salvo que la ley nos obligue.
+        Web3Forms entrega los mensajes del formulario en nuestro correo y Cloudflare aloja el sitio. Tratan los
+        datos para prestarnos ese servicio y pueden estar ubicados fuera de México.
       </p>
-      <h2>Tus derechos</h2>
       <p>
-        Puedes pedir acceso a tus datos, corregirlos, cancelarlos u oponerte a su uso, y también revocar tu
-        consentimiento o limitar su uso. Escribe a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> con tu nombre,
-        lo que solicitas, los datos a los que te refieres y un documento que acredite tu identidad. Te
-        responderemos por ese mismo medio en un máximo de 20 días hábiles.
+        No vendemos tus datos. Solo los comunicaríamos a una autoridad cuando la ley nos obligue. Si hiciera falta
+        cualquier otra transferencia, te lo informaríamos antes y pediríamos tu consentimiento cuando corresponda.
       </p>
+
+      <h2>Tus derechos ARCO</h2>
+      <p>
+        Puedes conocer qué datos tuyos tenemos (acceso), corregirlos (rectificación), pedir que los eliminemos
+        (cancelación) u oponerte a su uso (oposición). También puedes revocar tu consentimiento o pedirnos que
+        limitemos el uso o la divulgación de tus datos.
+      </p>
+      <p>Escribe a <a href={mail}>{SITE.email}</a> e incluye:</p>
+      <ul>
+        <li>tu nombre y un medio para responderte;</li>
+        <li>un documento que acredite tu identidad o la de quien te representa;</li>
+        <li>qué solicitas y sobre qué datos;</li>
+        <li>cualquier detalle que ayude a encontrarlos, como la fecha en que enviaste el formulario.</li>
+      </ul>
+      <p>
+        Te responderemos en un máximo de veinte días. Si tu solicitud procede, la haremos efectiva dentro de los
+        quince días siguientes. Si consideras que no respetamos tus derechos, puedes acudir a la autoridad
+        competente en protección de datos personales.
+      </p>
+
+      <h2>Cuánto tiempo los conservamos</h2>
+      <p>
+        El necesario para cumplir las finalidades de este aviso y las obligaciones legales que correspondan.
+      </p>
+
+      <h2>Cookies y otros sitios</h2>
+      <p>
+        No usamos cookies de publicidad ni de analítica. Cloudflare puede usar cookies técnicas para proteger el
+        sitio. Los enlaces a otros servicios, como WhatsApp, se rigen por sus propios avisos de privacidad.
+      </p>
+
       <h2>Cambios a este aviso</h2>
-      <p>Publicaremos cualquier cambio en esta página. Última actualización: {LEGAL.updated}.</p>
+      <p>
+        La versión vigente estará siempre en esta página, con la fecha de su última actualización.
+      </p>
     </div>
   </div>
 </BaseLayout>

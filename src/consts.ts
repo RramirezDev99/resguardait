@@ -32,6 +32,8 @@ export const LEGAL = {
   name: 'Rubén Ramírez Arellano',
   city: 'León, Guanajuato, México',
   updated: '17 de diciembre de 2026',
+  /** Cambiar a false cuando un abogado apruebe el texto; quitar también el filtro del sitemap. */
+  draft: true,
 };
 
 /**

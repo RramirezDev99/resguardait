@@ -11,7 +11,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Las páginas noindex no deben anunciarse en el sitemap
-      filter: (page) => !page.includes('/gracias'),
+      filter: (page) => !/\/(gracias|aviso-de-privacidad)\//.test(page),
     }),
     scriptHashes(),
   ],
