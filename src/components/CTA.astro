@@ -6,8 +6,8 @@ interface Props {
   text?: string;
 }
 const {
-  title = 'El mejor día para proteger tu información fue ayer. El segundo mejor es hoy.',
-  text = 'El diagnóstico es gratis y sin compromiso. Te decimos qué atender primero y cuánto costaría.',
+  title = 'Cuéntanos qué vendes y te decimos qué sitio necesitas',
+  text = 'La primera plática no tiene costo. Después recibes una propuesta por escrito, con precio cerrado.',
 } = Astro.props;
 ---
 
@@ -17,8 +17,8 @@ const {
     <div>
       <p class="text-lg">{text}</p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <a href="/contacto/" class="btn bg-white text-brand-dark hover:bg-paper">Pedir diagnóstico gratis</a>
-        <a href={whatsapp('Hola, quiero mi diagnóstico gratis')} class="btn btn-line">
+        <a href="/contacto/" class="btn bg-white text-brand-dark hover:bg-paper">Pedir cotización</a>
+        <a href={whatsapp('Hola, quiero cotizar un sitio web')} class="btn btn-line">
           <Icon name="whatsapp" />
           Escribir por WhatsApp
         </a>

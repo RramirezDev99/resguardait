@@ -8,11 +8,11 @@ import { SERVICE_GROUPS } from '@/consts';
 
 <BaseLayout
   title="Servicios"
-  description="Soporte TI, respaldos, nube privada, ciberseguridad, páginas web, dominios, hosting y correo corporativo para empresas en León, Gto."
+  description="Sitios web, dominios, hosting y correo corporativo para empresas de León y el Bajío. También respaldos, nube privada y ciberseguridad."
 >
   <PageHead
-    title="Un solo contacto para toda tu tecnología"
-    text="Contrata una póliza que cubra tu oficina completa o solo lo que necesitas hoy."
+    title="Tu sitio web, completo"
+    text="Diseño, desarrollo, dominio, hosting y correo con un solo contacto. Y si lo necesitas, la tecnología de tu oficina."
   />
 
   {
@@ -41,9 +41,7 @@ import { SERVICE_GROUPS } from '@/consts';
               </article>
             ))}
           </div>
-          {g.id === 'oficina' && (
-            <p class="mt-8"><a href="/precios/" class="link">Ver pólizas y precios</a></p>
-          )}
+          <p class="mt-8"><a href="/precios/" class="link">Ver precios</a></p>
         </div>
       </section>
     ))

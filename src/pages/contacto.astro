@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHead from '@/components/PageHead.astro';
 import Icon from '@/components/Icon.astro';
-import { SITE, whatsapp } from '@/consts';
+import { SHOW_PRIVACY, SITE, whatsapp } from '@/consts';
 
 // Clave desde variable de entorno WEB3FORMS_ACCESS_KEY (ver .env.example).
 const WEB3FORMS_ACCESS_KEY = import.meta.env.WEB3FORMS_ACCESS_KEY;
@@ -16,19 +16,19 @@ const inputClass =
 
 <BaseLayout
   title="Contacto"
-  description="Pide un diagnóstico gratis de tus equipos, respaldos, seguridad o sitio web. Atendemos León, Gto. y alrededores."
+  description="Cotiza el sitio web de tu empresa o pide ayuda con respaldos y seguridad. León, Gto. y el Bajío."
 >
   <PageHead
     title="Cuéntanos qué necesitas"
-    text="El diagnóstico es gratis. Después recibes una propuesta por escrito con alcance, plazo y precio cerrado."
+    text="La primera plática no tiene costo. Después recibes una propuesta por escrito con alcance, plazo y precio cerrado."
   />
 
   <section class="bg-paper">
     <div class="wrap sec grid items-start gap-14 lg:grid-cols-[4fr_7fr] lg:gap-20">
       <div>
         <h2 class="text-3xl">¿Prefieres escribir directo?</h2>
-        <p class="mt-4 text-muted">Respondemos en menos de 24 horas hábiles.</p>
-        <a href={whatsapp('Hola, quiero mi diagnóstico gratis')} class="btn btn-deep mt-7">
+        <p class="mt-4 text-muted">Respondemos en un día hábil.</p>
+        <a href={whatsapp('Hola, quiero cotizar un sitio web')} class="btn btn-deep mt-7">
           <Icon name="whatsapp" />
           Escribir por WhatsApp
         </a>
@@ -83,12 +83,11 @@ const inputClass =
           <div class="sm:col-span-2">
             <label for="servicio" class="block font-medium">¿Qué te interesa?</label>
             <select id="servicio" name="servicio" class={inputClass}>
-              <option>Diagnóstico gratis</option>
-              <option>Póliza de soporte</option>
-              <option>Respaldos o nube privada</option>
-              <option>Ciberseguridad</option>
-              <option>Página web</option>
+              <option>Sitio web nuevo</option>
+              <option>Renovar mi sitio actual</option>
+              <option>Cuidado mensual del sitio</option>
               <option>Dominio, hosting o correo</option>
+              <option>Respaldos, seguridad o soporte</option>
               <option>Otro</option>
             </select>
           </div>
@@ -103,7 +102,8 @@ const inputClass =
             Enviar mensaje
           </button>
           <p class="sm:col-span-2 text-sm text-muted">
-            Usamos tus datos únicamente para responder tu consulta. No los compartimos con terceros.
+            Usamos tus datos únicamente para responder tu consulta.
+            {SHOW_PRIVACY && <a href="/aviso-de-privacidad/" class="link">Aviso de privacidad</a>}
           </p>
         </div>
       </form>

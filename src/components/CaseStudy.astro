@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import shot from '@/assets/fobixer.jpg';
+---
+
+<section class="bg-paper">
+  <div class="wrap sec grid items-center gap-12 lg:grid-cols-[7fr_5fr] lg:gap-16">
+    <Image
+      src={shot}
+      alt="Página de inicio de FOBIXER: energía solar para la industria"
+      widths={[480, 800, 1200, 1600]}
+      sizes="(min-width: 1024px) 680px, 92vw"
+      class="rounded-md border border-line"
+    />
+    <div>
+      <h2>FOBIXER, energía solar para la industria</h2>
+      <p class="mt-6 text-lg text-muted">
+        Programamos su sitio en español e inglés, con formularios que reciben archivos y ubicación en mapa, y un
+        registro de brokers que su equipo descarga en Excel.
+      </p>
+      <p class="mt-4 text-muted">Diseño de Inner Haus. Desarrollo y publicación de ResguardaIT.</p>
+      <p class="mt-7"><a href="https://www.fobixer.com" class="link">Visitar fobixer.com</a></p>
+    </div>
+  </div>
+</section>

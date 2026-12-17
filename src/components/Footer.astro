@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { NAV, SITE, SERVICE_GROUPS, whatsapp } from '@/consts';
+import { NAV, SITE, SERVICE_GROUPS, SHOW_PRIVACY, whatsapp } from '@/consts';
 const year = new Date().getFullYear();
 const heading = 'font-sans text-base font-semibold tracking-normal text-white';
 const item = 'transition-colors hover:text-white';
@@ -10,7 +10,7 @@ const item = 'transition-colors hover:text-white';
   <div class="wrap grid gap-x-8 gap-y-12 pt-20 pb-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.1fr_1.2fr]">
     <div>
       <Logo />
-      <p class="mt-5 max-w-xs">Tu área de sistemas externa en León, Guanajuato.</p>
+      <p class="mt-5 max-w-xs">Sitios web y soporte TI para empresas de León y el Bajío.</p>
     </div>
 
     <div>
@@ -46,6 +46,9 @@ const item = 'transition-colors hover:text-white';
   </div>
 
   <div class="wrap pb-8">
-    <p class="border-t border-line-dark pt-6 text-sm">© {year} {SITE.name}. Todos los derechos reservados.</p>
+    <div class="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line-dark pt-6 text-sm">
+      <p>© {year} {SITE.name}. Todos los derechos reservados.</p>
+      {SHOW_PRIVACY && <a href="/aviso-de-privacidad/" class={item}>Aviso de privacidad</a>}
+    </div>
   </div>
 </footer>

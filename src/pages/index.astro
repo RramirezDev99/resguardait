@@ -4,21 +4,22 @@ import BrandAnimation from '@/components/BrandAnimation.astro';
 import Plans from '@/components/Plans.astro';
 import Steps from '@/components/Steps.astro';
 import CTA from '@/components/CTA.astro';
-import { PLAN_NOTE, SERVICE_GROUPS, WORRIES } from '@/consts';
+import CaseStudy from '@/components/CaseStudy.astro';
+import { PLAN_NOTE, SERVICE_GROUPS, SHOW_CASE, WORRIES } from '@/consts';
 ---
 
 <BaseLayout>
   <section class="overflow-hidden bg-night text-white">
     <div class="wrap grid items-center gap-14 pt-16 pb-20 sm:pt-20 lg:min-h-[44rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:py-20">
       <div>
-        <h1>Si mañana muere la computadora de tu negocio, ¿lo pierdes todo?</h1>
+        <h1>Sitios web para empresas que venden a otras empresas</h1>
         <p class="mt-7 max-w-xl text-xl text-mist">
-          Somos tu área de sistemas externa en León: respaldos automáticos, soporte continuo y seguridad, con
-          precio mensual fijo y atención directa.
+          Diseñamos, programamos y cuidamos el sitio que tus clientes revisan antes de pedirte una cotización.
+          Desde León, para todo el Bajío.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href="/contacto/" class="btn btn-brand">Pedir diagnóstico gratis</a>
-          <a href="/precios/" class="btn btn-line">Ver pólizas y precios</a>
+          <a href="/contacto/" class="btn btn-brand">Pedir cotización</a>
+          <a href="/precios/" class="btn btn-line">Ver precios</a>
         </div>
       </div>
       <BrandAnimation class="mx-auto max-w-md lg:max-w-none" />
@@ -43,13 +44,14 @@ import { PLAN_NOTE, SERVICE_GROUPS, WORRIES } from '@/consts';
     </div>
   </section>
 
+  {SHOW_CASE && <CaseStudy />}
+
   <section class="bg-night text-white">
     <div class="wrap sec">
       <div class="grid items-end gap-6 lg:grid-cols-[7fr_5fr] lg:gap-16">
-        <h2>Tu área de sistemas por una renta fija</h2>
+        <h2>Precios a la vista</h2>
         <p class="text-lg text-mist">
-          En lugar de pagar cada vez que algo falla, una póliza cubre prevención, soporte y respaldo. Es mes a
-          mes, sin plazos forzosos.
+          Tres puntos de partida. Si tu proyecto no cabe en ninguno, lo cotizamos según lo que necesites.
         </p>
       </div>
       <div class="mt-14"><Plans /></div>
@@ -57,7 +59,7 @@ import { PLAN_NOTE, SERVICE_GROUPS, WORRIES } from '@/consts';
         <p class="max-w-2xl text-mist">{PLAN_NOTE}</p>
         <p>
           <a href="/precios/#comparativa" class="font-semibold underline decoration-brand underline-offset-[0.3em] hover:text-brand-light">
-            Comparar las pólizas punto por punto
+            Comparar los paquetes punto por punto
           </a>
         </p>
       </div>
@@ -66,7 +68,7 @@ import { PLAN_NOTE, SERVICE_GROUPS, WORRIES } from '@/consts';
 
   <section class="bg-paper">
     <div class="wrap sec">
-      <h2 class="max-w-3xl">De la computadora de la oficina a tu página web</h2>
+      <h2 class="max-w-3xl">Tu sitio, y la tecnología que hay detrás</h2>
       <div class="mt-14 grid gap-16 lg:grid-cols-2">
         {
           SERVICE_GROUPS.map((g) => (
@@ -108,8 +110,7 @@ import { PLAN_NOTE, SERVICE_GROUPS, WORRIES } from '@/consts';
           automotriz del Bajío, y curso la Maestría en Ciberseguridad.
         </p>
         <p class="mt-6 max-w-2xl text-lg text-mist">
-          Atiendo personalmente cada proyecto: la misma persona que te cotiza es la que instala y la que
-          responde el WhatsApp.
+          Atiendo personalmente cada proyecto: quien te cotiza es quien construye tu sitio y responde el WhatsApp.
         </p>
       </div>
     </div>

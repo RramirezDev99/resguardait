@@ -5,7 +5,7 @@ pubDate: 2026-08-01
 tags: ["ciberseguridad", "buenas prácticas"]
 ---
 
-No hace falta un presupuesto de corporativo para tener un sitio razonablemente seguro. La mayor parte de los incidentes que vemos se habrían evitado con medidas básicas.
+No hace falta un presupuesto de corporativo para tener un sitio razonablemente seguro. Muchos incidentes se evitan con medidas básicas.
 
 ## Lo que deberías tener hoy mismo
 

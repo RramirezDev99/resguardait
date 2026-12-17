@@ -127,3 +127,21 @@
     text-decoration-thickness: 2px;
   }
 }
+
+/* Texto largo: artículos y aviso de privacidad */
+.prose-custom { font-size: 1.125rem; line-height: 1.75; }
+.prose-custom h2 { margin: 3rem 0 1rem; font-size: 1.75rem; }
+.prose-custom h3 { margin: 2.25rem 0 0.5rem; }
+.prose-custom p, .prose-custom ul, .prose-custom ol, .prose-custom pre { margin-bottom: 1.35rem; }
+.prose-custom ul, .prose-custom ol { padding-left: 1.5rem; }
+.prose-custom ul { list-style: disc; }
+.prose-custom ol { list-style: decimal; }
+.prose-custom li { margin-bottom: 0.6rem; padding-left: 0.25rem; }
+.prose-custom li::marker { color: var(--color-brand-deep); }
+.prose-custom a { color: var(--color-brand-deep); text-decoration: underline; text-underline-offset: 0.2em; }
+.prose-custom strong { font-weight: 600; }
+.prose-custom blockquote { margin: 1.75rem 0; border-left: 3px solid var(--color-brand); padding-left: 1.25rem; }
+.prose-custom code { border-radius: 0.25rem; background: var(--color-paper); padding: 0.15rem 0.35rem; font-family: var(--font-mono); font-size: 0.88em; }
+.prose-custom pre { overflow-x: auto; border-radius: 0.375rem; background: var(--color-night); padding: 1.25rem; color: #fff; }
+.prose-custom pre code { background: transparent; padding: 0; }
+.prose-custom img { margin: 1.75rem 0; border-radius: 0.375rem; }

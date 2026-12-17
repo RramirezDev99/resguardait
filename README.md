@@ -21,7 +21,7 @@ resguardait/
 │   ├── styles/global.css   # Colores y tipografías de la marca
 │   ├── content.config.ts   # Esquema del blog
 │   ├── date.ts             # Formato de fechas del blog
-│   └── consts.ts           # ⭐ Textos, pólizas, precios, servicios y contacto
+│   └── consts.ts           # ⭐ Textos, precios, servicios y contacto
 ├── astro.config.mjs
 ├── package.json
 ├── tsconfig.json
