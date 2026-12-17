@@ -1,40 +1,87 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Section from '@/components/Section.astro';
-import PricingCard from '@/components/PricingCard.astro';
-import { PLANS, FAQS } from '@/consts';
+import PageHead from '@/components/PageHead.astro';
+import Plans from '@/components/Plans.astro';
+import Comparison from '@/components/Comparison.astro';
+import CTA from '@/components/CTA.astro';
+import { FAQS, PLAN_NOTE, PROJECTS, whatsapp } from '@/consts';
 ---
 
 <BaseLayout
-  title="Precios"
-  description="Planes mensuales de administración de dominios, hosting, seguridad y desarrollo web. Sin contratos largos."
+  title="Pólizas y precios"
+  description="Pólizas de soporte TI desde $1,500 al mes: respaldos, soporte, antivirus y seguridad para PyMEs en León, Gto. Sin plazos forzosos."
 >
-  <Section
-    eyebrow="Precios"
-    title="Planes claros, sin sorpresas"
-    subtitle="Todos incluyen la administración técnica completa. Puedes cambiar o cancelar cuando quieras."
-  >
-    <div class="mt-14 grid items-start gap-6 lg:grid-cols-3">
-      {PLANS.map((p) => <PricingCard plan={p} />)}
-    </div>
-    <p class="mt-8 text-center text-sm text-slate-500">
-      Los precios se ajustan según el alcance del proyecto. Escríbenos y te enviamos una cotización cerrada.
-    </p>
-  </Section>
+  <PageHead
+    title="Pólizas con precio a la vista"
+    text="Una mensualidad fija cubre tu tecnología de forma continua. Si no ves el valor, cancelas."
+  />
 
-  <Section eyebrow="Preguntas frecuentes" title="Lo que suelen preguntarnos" class="bg-slate-50/60">
-    <div class="mx-auto mt-12 max-w-3xl divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
-      {
-        FAQS.map((f) => (
-          <details class="group px-6 py-5">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink-900">
-              {f.q}
-              <span class="text-brand-600 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">{f.a}</p>
-          </details>
-        ))
-      }
+  <section class="bg-night text-white">
+    <div class="wrap pb-20 sm:pb-28">
+      <Plans />
+      <p class="mt-8 max-w-2xl text-mist">{PLAN_NOTE}</p>
     </div>
-  </Section>
+  </section>
+
+  <section id="comparativa">
+    <div class="wrap sec">
+      <h2>¿Cuál te conviene?</h2>
+      <div class="mt-12"><Comparison /></div>
+    </div>
+  </section>
+
+  <section class="bg-paper">
+    <div class="wrap sec">
+      <div class="grid items-end gap-6 lg:grid-cols-[7fr_5fr] lg:gap-16">
+        <h2>¿Solo necesitas una cosa?</h2>
+        <p class="text-lg text-muted">Estos trabajos se contratan una sola vez, sin póliza.</p>
+      </div>
+      <ul class="mt-12 border-t-2 border-ink">
+        {
+          PROJECTS.map((p) => (
+            <li class="grid gap-x-10 gap-y-4 border-b border-line py-8 lg:grid-cols-[4fr_5fr_3fr]">
+              <h3 class="text-2xl">{p.title}</h3>
+              <p class="max-w-xl text-muted">{p.text}</p>
+              <div class="lg:text-right">
+                <p class="font-display text-2xl font-semibold tracking-tight">
+                  <span class="font-sans text-base font-normal tracking-normal text-muted">Desde</span> {p.price}
+                </p>
+                <p class="text-muted">{p.note}</p>
+                <a href={whatsapp(`Hola, me interesa: ${p.title}`)} class="link mt-3 inline-block">
+                  Cotizar por WhatsApp<span class="sr-only">: {p.title}</span>
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 max-w-2xl text-muted">
+        Páginas web, dominios, hosting y correo se cotizan según el proyecto.
+        <a href="/contacto/" class="link">Cuéntanos qué necesitas</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sec grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <h2>Preguntas frecuentes</h2>
+      <div class="border-t border-line">
+        {
+          FAQS.map((f) => (
+            <details class="group border-b border-line">
+              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 py-6 font-display text-lg font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span class="text-2xl leading-none font-normal text-brand-deep transition-transform group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="max-w-2xl pb-7 text-muted">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
 </BaseLayout>

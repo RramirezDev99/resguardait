@@ -1,4 +1,4 @@
-# Publicar ResguardaIt — pasos exactos
+# Publicar ResguardaIT — pasos exactos
 
 Tiempo estimado: 10 minutos.
 

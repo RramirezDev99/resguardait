@@ -1,233 +1,263 @@
+// Textos y datos del sitio. Casi todo lo editable vive aquí.
+
 export const SITE = {
-  name: 'ResguardaIt',
+  name: 'ResguardaIT',
   domain: 'resguardait.lat',
   url: 'https://resguardait.lat',
-  tagline: 'Tu presencia digital, protegida y sin dolores de cabeza',
+  title: 'Soporte TI, respaldos y ciberseguridad para PyMEs en León, Gto.',
   description:
-    'Ciberseguridad, desarrollo web y administración de dominios y hosting para empresas. Nosotros nos encargamos de la parte técnica para que tú te dediques a tu negocio.',
+    'Tu área de sistemas externa en León, Guanajuato: respaldos automáticos, soporte continuo, seguridad, sitio web y correo para tu empresa. Precio mensual fijo y sin plazos forzosos.',
   email: 'contacto@resguardait.lat',
-  whatsapp: '+000000000000', // TODO: reemplazar por tu número real
-  lang: 'es',
+  phone: '+524775780124',
+  phoneLabel: '477 578 0124',
+  lang: 'es-MX',
 };
+
+/** Enlace a WhatsApp con el mensaje ya escrito. */
+export const whatsapp = (message: string) =>
+  `https://wa.me/${SITE.phone.slice(1)}?text=${encodeURIComponent(message)}`;
 
 export const NAV = [
-  { label: 'Inicio', href: '/' },
-  { label: 'Servicios', href: '/servicios' },
-  { label: 'Precios', href: '/precios' },
-  { label: 'Casos', href: '/casos' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contacto', href: '/contacto' },
+  { label: 'Pólizas y precios', href: '/precios/' },
+  { label: 'Servicios', href: '/servicios/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Contacto', href: '/contacto/' },
 ];
 
-export type Service = {
-  slug: string;
-  title: string;
-  summary: string;
-  icon: 'shield' | 'code' | 'globe' | 'server' | 'transfer' | 'support';
-  features: string[];
-};
-
-export const SERVICES: Service[] = [
+/** Frases que el cliente reconoce y lo que hacemos con cada una. */
+export const WORRIES = [
   {
-    slug: 'ciberseguridad',
-    title: 'Ciberseguridad',
-    summary:
-      'Auditamos y blindamos tu infraestructura para reducir el riesgo de intrusiones, filtraciones y caídas de servicio.',
-    icon: 'shield',
-    features: [
-      'Auditoría de seguridad y análisis de vulnerabilidades',
-      'Hardening de servidores y configuraciones',
-      'WAF, protección DDoS y reglas en Cloudflare',
-      'Certificados SSL/TLS y políticas HTTPS',
-      'Copias de seguridad y plan de recuperación',
-    ],
+    quote: 'Toda mi facturación está en una sola compu',
+    answer:
+      'Un disco dañado, un robo o un virus, y años de información desaparecen. Respaldamos cada equipo todos los días y comprobamos que la copia sirva.',
   },
   {
-    slug: 'desarrollo-web',
-    title: 'Desarrollo de páginas web',
-    summary:
-      'Sitios rápidos, accesibles y optimizados para buscadores, construidos con tecnología moderna y fáciles de mantener.',
-    icon: 'code',
-    features: [
-      'Landing pages y sitios corporativos',
-      'Diseño responsive y accesible',
-      'SEO técnico y rendimiento (Core Web Vitals)',
-      'Blog y gestión de contenidos',
-      'Integración de formularios y analítica',
-    ],
+    quote: 'Le hablamos al sobrino que sabe de compus',
+    answer:
+      'Cuando algo truena, cada quien arregla como puede. Con nosotros tienes a quién llamar y una persona que ya conoce tus equipos.',
   },
   {
-    slug: 'dominios',
-    title: 'Registro y transferencia de dominios',
-    summary:
-      'Gestionamos el alta, la renovación y la transferencia de tus dominios sin que pierdas ni un minuto de servicio.',
-    icon: 'transfer',
-    features: [
-      'Registro de dominios nuevos',
-      'Transferencia entre registradores sin downtime',
-      'Configuración de DNS, MX y registros SPF/DKIM/DMARC',
-      'Renovaciones automáticas y control de vencimientos',
-      'Protección de dominio y WHOIS privado',
-    ],
+    quote: 'Las contraseñas las tenemos en un Excel',
+    answer:
+      'Quien sale de la empresa se lleva acceso al banco, al SAT y a los correos. Las pasamos a un gestor de contraseñas para tu equipo.',
   },
   {
-    slug: 'hosting-administrado',
-    title: 'Hosting administrado',
-    summary:
-      'Nos encargamos del servidor, las actualizaciones y los respaldos. Tú solo te preocupas por tu negocio.',
-    icon: 'server',
-    features: [
-      'Despliegue y configuración del hosting',
-      'Actualizaciones y parches de seguridad',
-      'Respaldos automáticos y restauración',
-      'CDN y caché para máxima velocidad',
-      'Monitoreo de disponibilidad 24/7',
-    ],
-  },
-  {
-    slug: 'correo-corporativo',
-    title: 'Correo corporativo',
-    summary:
-      'Correo profesional con tu propio dominio, configurado para llegar a la bandeja de entrada y no al spam.',
-    icon: 'globe',
-    features: [
-      'Cuentas @tuempresa.com',
-      'Configuración anti-spam y anti-suplantación',
-      'Migración de correos existentes',
-      'Alta de dispositivos y clientes de correo',
-    ],
-  },
-  {
-    slug: 'soporte',
-    title: 'Soporte y mantenimiento',
-    summary:
-      'Un punto de contacto único para todo lo técnico, con tiempos de respuesta claros y sin lenguaje enredado.',
-    icon: 'support',
-    features: [
-      'Soporte por WhatsApp y correo',
-      'Cambios y mejoras en el sitio',
-      'Reportes mensuales de estado',
-      'Asesoría en decisiones tecnológicas',
-    ],
+    quote: '¿Y si nos hackean?',
+    answer:
+      'La mayoría no sabe qué tan expuesta está hasta que ya es tarde. Revisamos tu red, equipos y accesos, y te decimos qué atender primero.',
   },
 ];
+
+// ---------------------------------------------------------------- pólizas
 
 export type Plan = {
   name: string;
   price: string;
-  period: string;
-  description: string;
-  features: string[];
-  featured?: boolean;
-  cta: string;
+  audience: string;
+  devices: string;
+  summary: string;
 };
 
 export const PLANS: Plan[] = [
   {
     name: 'Esencial',
-    price: '$—',
-    period: '/mes',
-    description: 'Para quien ya tiene su web y solo necesita que alguien la cuide.',
-    cta: 'Empezar',
-    features: [
-      'Administración de 1 dominio',
-      'Hosting administrado con CDN',
-      'Certificado SSL y renovaciones',
-      'Respaldos semanales',
-      'Monitoreo de disponibilidad',
-      'Soporte por correo (48 h)',
+    price: '$1,500',
+    devices: 'Hasta 5 equipos',
+    audience: 'Para negocios chicos que quieren dejar de vivir con el riesgo de perderlo todo.',
+    summary: 'Respaldos diarios, soporte remoto, antivirus y reporte mensual.',
+  },
+  {
+    name: 'Crecimiento',
+    price: '$2,800',
+    devices: 'Hasta 10 equipos',
+    audience: 'Para negocios que dependen de sus sistemas todos los días y no pueden detenerse.',
+    summary: 'Todo lo de Esencial, más nube privada, gestor de contraseñas y una visita al mes.',
+  },
+  {
+    name: 'Blindado',
+    price: '$4,200',
+    devices: 'Hasta 15 equipos',
+    audience: 'Para quien maneja información delicada: despachos, consultorios, administración.',
+    summary: 'Todo lo de Crecimiento, más revisiones de seguridad, alertas y atención prioritaria.',
+  },
+];
+
+/** Filas de la comparativa, en el orden de PLANS. true = incluido, false = no incluido. */
+export const COMPARISON: { label: string; values: (string | boolean)[] }[] = [
+  { label: 'Equipos cubiertos', values: ['Hasta 5', 'Hasta 10', 'Hasta 15'] },
+  { label: 'Respaldos automáticos diarios', values: [true, true, true] },
+  { label: 'Soporte remoto ilimitado, en horario hábil', values: [true, true, true] },
+  { label: 'Antivirus y actualizaciones al día', values: [true, true, true] },
+  { label: 'Reporte mensual en español claro', values: [true, true, true] },
+  { label: 'Visitas en sitio al mes', values: ['Por evento', '1 incluida', '2 incluidas'] },
+  { label: 'Nube privada', values: [false, true, true] },
+  { label: 'Gestor de contraseñas', values: [false, true, true] },
+  { label: 'Mantenimiento preventivo mensual', values: [false, true, true] },
+  { label: 'Revisión de seguridad cada 6 meses', values: [false, false, true] },
+  { label: 'Atención prioritaria ante incidentes', values: [false, false, true] },
+  { label: 'Monitoreo de accesos y alertas', values: [false, false, true] },
+];
+
+export const PLAN_NOTE =
+  'Toda póliza requiere una instalación inicial, desde $3,900 según equipos y servicios, que se cotiza por escrito en el diagnóstico gratuito.';
+
+export const PROJECTS = [
+  {
+    title: 'Revisión de seguridad',
+    price: '$4,900',
+    note: 'Pago único',
+    text: 'Analizamos tu red, equipos y accesos. Recibes un reporte en español claro con un plan de acción ordenado por riesgo.',
+  },
+  {
+    title: 'Instalación de respaldos',
+    price: '$3,900',
+    note: 'Más equipo, si se requiere',
+    text: 'Configuramos el respaldo automático de todas tus computadoras y probamos que se pueda recuperar. Sin mensualidad, si así lo prefieres.',
+  },
+  {
+    title: 'Nube privada',
+    price: '$5,500',
+    note: 'Más equipo, si se requiere',
+    text: 'Tus archivos accesibles desde casa o el celular, cifrados y bajo tu control, sin rentas en dólares.',
+  },
+];
+
+// -------------------------------------------------------------- servicios
+
+export type Service = { slug: string; title: string; summary: string; features: string[] };
+export type ServiceGroup = { id: string; title: string; text: string; services: Service[] };
+
+export const SERVICE_GROUPS: ServiceGroup[] = [
+  {
+    id: 'oficina',
+    title: 'En tu oficina',
+    text: 'Tus computadoras, tus archivos y la gente que los usa. Se contrata como póliza mensual o como proyecto único.',
+    services: [
+      {
+        slug: 'soporte',
+        title: 'Soporte y mantenimiento',
+        summary: 'Un solo contacto para todo lo técnico, con mantenimiento antes de que algo falle.',
+        features: [
+          'Soporte remoto y visitas en sitio',
+          'Antivirus y actualizaciones al día',
+          'Mantenimiento preventivo',
+          'Reporte mensual de lo realizado',
+        ],
+      },
+      {
+        slug: 'respaldos',
+        title: 'Respaldos automáticos',
+        summary: 'Copias diarias de tus computadoras, vigiladas y con recuperación comprobada.',
+        features: [
+          'Respaldo diario sin que nadie tenga que acordarse',
+          'Avisos si una copia falla',
+          'Pruebas de recuperación',
+        ],
+      },
+      {
+        slug: 'nube-privada',
+        title: 'Nube privada',
+        summary: 'Los archivos de tu empresa desde donde estés, en un equipo que es tuyo.',
+        features: [
+          'Acceso desde casa y el celular',
+          'Información cifrada y bajo tu control',
+          'Sin rentas en dólares',
+        ],
+      },
+      {
+        slug: 'ciberseguridad',
+        title: 'Ciberseguridad',
+        summary: 'Encontramos por dónde podrían entrar y lo cerramos, empezando por lo más riesgoso.',
+        features: [
+          'Revisión de red, equipos y accesos',
+          'Análisis de vulnerabilidades',
+          'Configuración segura de servidores',
+          'Gestor de contraseñas para tu equipo',
+        ],
+      },
     ],
   },
   {
-    name: 'Profesional',
-    price: '$—',
-    period: '/mes',
-    description: 'El más elegido: web, dominio, correo y seguridad en un solo lugar.',
-    featured: true,
-    cta: 'Solicitar propuesta',
-    features: [
-      'Todo lo de Esencial',
-      'Sitio web hasta 6 secciones incluido',
-      'Hasta 5 cuentas de correo corporativo',
-      'Respaldos diarios',
-      'WAF y protección DDoS',
-      'Cambios menores ilimitados',
-      'Soporte por WhatsApp (24 h)',
-    ],
-  },
-  {
-    name: 'Empresarial',
-    price: 'A medida',
-    period: '',
-    description: 'Para empresas con varios dominios, sistemas internos o requisitos de cumplimiento.',
-    cta: 'Hablemos',
-    features: [
-      'Todo lo de Profesional',
-      'Múltiples dominios y subdominios',
-      'Auditoría de seguridad periódica',
-      'Plan de recuperación ante desastres',
-      'Reportes mensuales y reuniones de seguimiento',
-      'Soporte prioritario (4 h)',
+    id: 'internet',
+    title: 'En internet',
+    text: 'Lo que tus clientes ven y usan para encontrarte. Se cotiza por proyecto, con precio cerrado por escrito.',
+    services: [
+      {
+        slug: 'desarrollo-web',
+        title: 'Páginas web',
+        summary: 'Sitios rápidos, claros en el celular y preparados para aparecer en Google.',
+        features: [
+          'Sitios corporativos y páginas de campaña',
+          'SEO técnico y buen rendimiento',
+          'Blog y formularios de contacto',
+        ],
+      },
+      {
+        slug: 'dominios',
+        title: 'Dominios',
+        summary: 'Registro, renovación y transferencia, siempre a nombre de tu empresa.',
+        features: [
+          'Registro de dominios nuevos',
+          'Transferencias planeadas para no cortar el servicio',
+          'Control de vencimientos y renovaciones',
+        ],
+      },
+      {
+        slug: 'hosting-administrado',
+        title: 'Hosting administrado',
+        summary: 'Nos encargamos del servidor, las actualizaciones y los respaldos del sitio.',
+        features: [
+          'Certificado SSL y protección contra ataques',
+          'Parches de seguridad y respaldos',
+          'Monitoreo de disponibilidad',
+        ],
+      },
+      {
+        slug: 'correo-corporativo',
+        title: 'Correo corporativo',
+        summary: 'Correo con tu propio dominio, configurado para llegar a la bandeja y no al spam.',
+        features: [
+          'Cuentas @tuempresa.com',
+          'Protección contra suplantación (SPF, DKIM y DMARC)',
+          'Migración de tus correos actuales',
+        ],
+      },
     ],
   },
 ];
 
-export type CaseStudy = {
-  client: string;
-  sector: string;
-  challenge: string;
-  solution: string;
-  results: string[];
-};
+// ----------------------------------------------------------- cómo trabajamos
 
-export const CASES: CaseStudy[] = [
-  {
-    client: 'Distribuidora regional',
-    sector: 'Comercio mayorista',
-    challenge:
-      'El dominio estaba a nombre de un proveedor antiguo y el sitio caía varias veces al mes.',
-    solution:
-      'Transferimos el dominio a una cuenta propia de la empresa, migramos el sitio a hosting administrado con CDN y configuramos monitoreo.',
-    results: ['Cero caídas en 12 meses', 'Carga 3× más rápida', 'Control total del dominio'],
-  },
-  {
-    client: 'Clínica privada',
-    sector: 'Salud',
-    challenge:
-      'Correos corporativos llegaban a spam y no existían respaldos de la información del sitio.',
-    solution:
-      'Configuramos SPF, DKIM y DMARC, migramos el correo y activamos respaldos diarios con restauración probada.',
-    results: ['98 % de entregabilidad', 'Respaldos diarios verificados', 'Cumplimiento documentado'],
-  },
-  {
-    client: 'Estudio contable',
-    sector: 'Servicios profesionales',
-    challenge: 'Página desactualizada, sin HTTPS y sin ninguna estrategia de captación.',
-    solution:
-      'Rediseñamos el sitio con enfoque en SEO local, activamos HTTPS y añadimos formularios de contacto medibles.',
-    results: ['+140 % de visitas orgánicas', 'HTTPS y buenas prácticas', '12 consultas nuevas al mes'],
-  },
+export const STEPS = [
+  { title: 'Platicamos', text: 'Nos escribes y hacemos un diagnóstico gratis de tu situación, sin compromiso.' },
+  { title: 'Te cotizamos claro', text: 'Precio fijo por escrito: qué incluye, qué no y cuánto cuesta, antes de decidir.' },
+  { title: 'Instalamos y capacitamos', text: 'Dejamos todo funcionando y le enseñamos a tu equipo a usarlo.' },
+  { title: 'Nos encargamos', text: 'Monitoreo continuo, soporte cuando lo necesites y un reporte mensual de lo realizado.' },
 ];
 
 export const FAQS = [
   {
-    q: '¿Puedo transferir mi dominio sin que mi web se caiga?',
-    a: 'Sí. Replicamos primero toda la configuración DNS en el nuevo proveedor y solo después ejecutamos la transferencia, así el servicio nunca se interrumpe.',
+    q: '¿Qué es exactamente una póliza?',
+    a: 'Es tu área de sistemas externa por una renta mensual fija. En lugar de pagarle a alguien cada vez que algo truena, la póliza cubre prevención, soporte y respaldo de forma continua.',
   },
   {
-    q: '¿El dominio queda a mi nombre?',
+    q: '¿Por qué la instalación se cobra aparte?',
+    a: 'Porque cada negocio arranca en condiciones distintas: no es lo mismo configurar 3 equipos sanos que rescatar 10 con años sin mantenimiento. Se cotiza una sola vez, por escrito, y la mensualidad queda fija de ahí en adelante.',
+  },
+  {
+    q: '¿Tengo que comprar equipo?',
+    a: 'Depende del servicio. Para respaldos y nube privada normalmente se instala un equipo pequeño en tu oficina. Se cotiza por separado, o puede usarse equipo que ya tengas.',
+  },
+  {
+    q: '¿Hay plazo forzoso?',
+    a: 'No. Las pólizas son mes a mes: si no ves el valor, cancelas.',
+  },
+  {
+    q: '¿Atienden fuera de León?',
+    a: 'En sitio atendemos León y alrededores: Silao, Guanajuato capital, San Francisco e Irapuato. Buena parte del soporte se hace de forma remota, así que la distancia rara vez es problema.',
+  },
+  {
+    q: '¿El dominio de mi página queda a mi nombre?',
     a: 'Siempre. El dominio y las cuentas se registran a nombre de tu empresa; nosotros solo los administramos. Si algún día quieres irte, te entregamos los accesos completos.',
-  },
-  {
-    q: '¿Trabajan con empresas fuera de mi país?',
-    a: 'Sí, trabajamos en remoto con clientes de toda Latinoamérica. La comunicación es por WhatsApp, correo y videollamada.',
-  },
-  {
-    q: '¿Qué pasa si mi sitio sufre un ataque?',
-    a: 'Contamos con respaldos y un plan de respuesta. Restauramos el servicio, identificamos el vector de entrada y aplicamos las medidas para que no vuelva a ocurrir.',
-  },
-  {
-    q: '¿Necesito un contrato largo?',
-    a: 'No. Los planes son mensuales y puedes cancelar cuando quieras. Preferimos que te quedes por el servicio, no por una cláusula.',
   },
 ];

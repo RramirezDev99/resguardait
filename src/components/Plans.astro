@@ -1,0 +1,27 @@
+---
+/** Las tres pólizas en un solo panel. Va sobre fondo oscuro. */
+import { PLANS, whatsapp } from '@/consts';
+---
+
+<div class="grid overflow-hidden rounded-lg bg-card lg:grid-cols-3">
+  {
+    PLANS.map((p) => (
+      <article class="flex flex-col border-line-dark p-7 not-first:border-t sm:p-9 lg:not-first:border-t-0 lg:not-first:border-l">
+        <h3 class="text-2xl text-white">{p.name}</h3>
+        <p class="mt-5 flex items-baseline gap-2">
+          <span class="font-display text-5xl font-semibold tracking-[-0.04em] text-white">{p.price}</span>
+          <span class="text-mist">al mes</span>
+        </p>
+        <p class="mt-3 font-medium text-brand-light">{p.devices}</p>
+        <p class="mt-6 text-white">{p.summary}</p>
+        <p class="mt-3 mb-8 text-mist">{p.audience}</p>
+        <a
+          href={whatsapp(`Hola, me interesa la póliza ${p.name}`)}
+          class="btn btn-line mt-auto self-start text-white"
+        >
+          Preguntar por {p.name}
+        </a>
+      </article>
+    ))
+  }
+</div>

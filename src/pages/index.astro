@@ -1,126 +1,119 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Section from '@/components/Section.astro';
-import ServiceCard from '@/components/ServiceCard.astro';
-import CTA from '@/components/CTA.astro';
-import Icon from '@/components/Icon.astro';
 import BrandAnimation from '@/components/BrandAnimation.astro';
-import { SERVICES, CASES, SITE } from '@/consts';
-
-const pillars = [
-  { title: 'El dominio es tuyo', text: 'Todo se registra a nombre de tu empresa. Nosotros solo administramos.' },
-  { title: 'Sin downtime', text: 'Migraciones y transferencias planificadas para que el servicio nunca se corte.' },
-  { title: 'Un solo contacto', text: 'Web, dominio, correo, hosting y seguridad gestionados por el mismo equipo.' },
-  { title: 'Sin tecnicismos', text: 'Te explicamos qué pasa y por qué, en español claro.' },
-];
+import Plans from '@/components/Plans.astro';
+import Steps from '@/components/Steps.astro';
+import CTA from '@/components/CTA.astro';
+import { PLAN_NOTE, SERVICE_GROUPS, WORRIES } from '@/consts';
 ---
 
 <BaseLayout>
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-ink-900">
-    <div
-      class="absolute inset-0 opacity-30"
-      style="background-image: radial-gradient(600px circle at 20% 0%, #0ea5e9 0%, transparent 60%), radial-gradient(700px circle at 90% 20%, #0369a1 0%, transparent 55%)"
-      aria-hidden="true"
-    >
-    </div>
-    <div class="relative mx-auto max-w-6xl px-4 py-24 sm:py-32">
-      <div class="grid items-center gap-14 xl:grid-cols-[minmax(0,1fr)_25rem] xl:gap-10">
-        <div class="max-w-3xl">
-          <p class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/60 px-3 py-1 text-xs font-medium text-brand-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span>
-            Ciberseguridad · Web · Dominios · Hosting
-          </p>
-          <h1 class="mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl">
-            Tu presencia digital,<br />
-            <span class="text-brand-400">protegida y sin dolores de cabeza</span>
-          </h1>
-          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-            {SITE.description}
-          </p>
-          <div class="mt-9 flex flex-wrap gap-3">
-            <a
-              href="/contacto"
-              class="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-400"
-            >
-              Solicitar propuesta
-              <Icon name="arrow" class="h-4 w-4" />
-            </a>
-            <a
-              href="/precios"
-              class="rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800"
-            >
-              Ver planes
-            </a>
-          </div>
+  <section class="overflow-hidden bg-night text-white">
+    <div class="wrap grid items-center gap-14 pt-16 pb-20 sm:pt-20 lg:min-h-[44rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:py-20">
+      <div>
+        <h1>Si mañana muere la computadora de tu negocio, ¿lo pierdes todo?</h1>
+        <p class="mt-7 max-w-xl text-xl text-mist">
+          Somos tu área de sistemas externa en León: respaldos automáticos, soporte continuo y seguridad, con
+          precio mensual fijo y atención directa.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="/contacto/" class="btn btn-brand">Pedir diagnóstico gratis</a>
+          <a href="/precios/" class="btn btn-line">Ver pólizas y precios</a>
         </div>
-        <BrandAnimation class="mx-auto max-w-sm xl:max-w-none" />
+      </div>
+      <BrandAnimation class="mx-auto max-w-md lg:max-w-none" />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sec">
+      <h2 class="max-w-2xl">¿Te suena alguna de estas?</h2>
+      <dl class="mt-14 border-t border-line">
+        {
+          WORRIES.map((w) => (
+            <div class="grid gap-3 border-b border-line py-8 lg:grid-cols-2 lg:gap-16 lg:py-10">
+              <dt class="font-display text-2xl leading-snug font-semibold tracking-tight text-balance lg:text-[1.75rem]">
+                “{w.quote}”
+              </dt>
+              <dd class="max-w-xl text-muted lg:pt-1 lg:text-lg">{w.answer}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="bg-night text-white">
+    <div class="wrap sec">
+      <div class="grid items-end gap-6 lg:grid-cols-[7fr_5fr] lg:gap-16">
+        <h2>Tu área de sistemas por una renta fija</h2>
+        <p class="text-lg text-mist">
+          En lugar de pagar cada vez que algo falla, una póliza cubre prevención, soporte y respaldo. Es mes a
+          mes, sin plazos forzosos.
+        </p>
+      </div>
+      <div class="mt-14"><Plans /></div>
+      <div class="mt-8 grid gap-5 lg:grid-cols-[7fr_5fr] lg:gap-16">
+        <p class="max-w-2xl text-mist">{PLAN_NOTE}</p>
+        <p>
+          <a href="/precios/#comparativa" class="font-semibold underline decoration-brand underline-offset-[0.3em] hover:text-brand-light">
+            Comparar las pólizas punto por punto
+          </a>
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Pilares -->
-  <Section
-    eyebrow="Por qué ResguardaIt"
-    title="Lo técnico lo llevamos nosotros"
-    subtitle="Trabajamos como el área de sistemas que tu empresa no tiene que contratar."
-  >
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        pillars.map((p) => (
-          <div class="rounded-2xl border border-slate-200 bg-white p-6">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-              <Icon name="check" class="h-5 w-5" />
+  <section class="bg-paper">
+    <div class="wrap sec">
+      <h2 class="max-w-3xl">De la computadora de la oficina a tu página web</h2>
+      <div class="mt-14 grid gap-16 lg:grid-cols-2">
+        {
+          SERVICE_GROUPS.map((g) => (
+            <div>
+              <h3 class="text-2xl">{g.title}</h3>
+              <p class="mt-3 text-muted lg:min-h-[5.5rem]">{g.text}</p>
+              <ul class="mt-6 border-t-2 border-ink">
+                {g.services.map((s) => (
+                  <li class="border-b border-line">
+                    <a href={`/servicios/#${s.slug}`} class="group block py-5">
+                      <span class="font-semibold underline-offset-4 group-hover:text-brand-deep group-hover:underline">
+                        {s.title}
+                      </span>
+                      <span class="mt-1 block text-muted">{s.summary}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <h3 class="mt-4 font-semibold text-ink-900">{p.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">{p.text}</p>
-          </div>
-        ))
-      }
+          ))
+        }
+      </div>
     </div>
-  </Section>
+  </section>
 
-  <!-- Servicios -->
-  <Section
-    eyebrow="Servicios"
-    title="Todo lo que tu empresa necesita en línea"
-    subtitle="Desde el registro del dominio hasta el monitoreo del servidor, en un solo lugar."
-    class="bg-slate-50/60"
-  >
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {SERVICES.map((s) => <ServiceCard service={s} />)}
+  <section>
+    <div class="wrap sec">
+      <h2>Cómo trabajamos</h2>
+      <div class="mt-14"><Steps /></div>
     </div>
-    <div class="mt-10 text-center">
-      <a href="/servicios" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700">
-        Ver el detalle de cada servicio
-        <Icon name="arrow" class="h-4 w-4" />
-      </a>
-    </div>
-  </Section>
+  </section>
 
-  <!-- Casos -->
-  <Section eyebrow="Casos" title="Resultados, no promesas">
-    <div class="mt-12 grid gap-6 lg:grid-cols-3">
-      {
-        CASES.map((c) => (
-          <article class="rounded-2xl border border-slate-200 bg-white p-6">
-            <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">{c.sector}</p>
-            <h3 class="mt-2 font-semibold text-ink-900">{c.client}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">{c.challenge}</p>
-            <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4">
-              {c.results.map((r) => (
-                <li class="flex gap-2 text-sm font-medium text-ink-900">
-                  <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-                  {r}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))
-      }
+  <section class="bg-night text-white">
+    <div class="wrap sec grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <h2>Trato directo, sin intermediarios</h2>
+      <div>
+        <p class="text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+          Soy Rubén, ingeniero en software con experiencia en soporte de infraestructura TI en la industria
+          automotriz del Bajío, y curso la Maestría en Ciberseguridad.
+        </p>
+        <p class="mt-6 max-w-2xl text-lg text-mist">
+          Atiendo personalmente cada proyecto: la misma persona que te cotiza es la que instala y la que
+          responde el WhatsApp.
+        </p>
+      </div>
     </div>
-  </Section>
+  </section>
 
   <CTA />
-  <div class="pb-8"></div>
 </BaseLayout>

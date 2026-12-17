@@ -30,4 +30,4 @@ La mayoría de las caídas ocurren por un motivo simple: se ejecuta la transfere
 
 ## ¿Y si prefieres no tocar nada?
 
-Es exactamente lo que hacemos en ResguardaIt: nos encargamos del proceso completo y te avisamos cuando está listo. El dominio queda siempre a nombre de tu empresa.
+Es exactamente lo que hacemos en ResguardaIT: nos encargamos del proceso completo y te avisamos cuando está listo. El dominio queda siempre a nombre de tu empresa.

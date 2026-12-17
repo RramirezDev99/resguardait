@@ -13,24 +13,25 @@ interface Props {
 }
 const { class: className = '' } = Astro.props;
 
-const SHIELD = 'M16 2 4 7v9c0 7.2 5 12.4 12 14 7-1.6 12-6.8 12-14V7L16 2Z';
-const CHECK = 'm11 16 3.5 3.5L22 12';
+const SHIELD = 'M15 1.5 27.5 5.5v11c0 8.1-5.7 13.2-12.5 16C8.2 29.7 2.5 24.6 2.5 16.5v-11Z';
+const LETTER =
+  'M13.11 22H11V10.8h4.86q1.06 0 1.84.37.79.37 1.22 1.04.43.67.43 1.58v.19q0 1.01-.48 1.64-.48.62-1.18.91v.29q.64.03.99.44.35.4.35 1.08V22h-2.11v-3.36q0-.38-.2-.62-.2-.24-.66-.24h-2.95Zm0-9.28v3.14h2.53q.75 0 1.18-.41.42-.41.42-1.08v-.16q0-.67-.42-1.08-.41-.41-1.18-.41Z';
 
 // Cada alerta y su estado resuelto. x / y: centro de la tarjeta respecto al centro
-// del escudo, en unidades --u. r: inclinación en grados. El orden es el de aparición.
+// del escudo, en unidades --u. El orden es el de aparición.
 const alerts = [
-  { x: -23, y: -38, r: -4, bad: ['503', 'Sitio caído'], good: ['200 OK', 'Sitio en línea'] },
-  { x: 23, y: 36, r: -3, bad: ['Respaldo', 'Sin respaldos'], good: ['Respaldo', 'Respaldo diario'] },
-  { x: 24, y: -29, r: 3, bad: ['http://', 'Sitio no seguro'], good: ['https://', 'Conexión segura'] },
-  { x: -24, y: 29, r: 3, bad: ['Dominio', 'A nombre de otro'], good: ['Dominio', 'A tu nombre'] },
-  { x: -3, y: 48, r: 2, bad: ['SPF · fail', 'Correo en spam'], good: ['SPF · pass', 'Correo entregado'] },
+  { x: -23, y: -38, bad: ['503', 'Sitio caído'], good: ['200 OK', 'Sitio en línea'] },
+  { x: 24, y: 28, bad: ['Respaldo', 'Sin respaldos'], good: ['Respaldo', 'Respaldo diario'] },
+  { x: 24, y: -29, bad: ['http://', 'Sitio no seguro'], good: ['https://', 'Conexión segura'] },
+  { x: -24, y: 29, bad: ['Dominio', 'A nombre de otro'], good: ['Dominio', 'A tu nombre'] },
+  { x: 1, y: 45, bad: ['SPF · fail', 'Correo en spam'], good: ['SPF · pass', 'Correo entregado'] },
 ];
 ---
 
 <div
   class:list={['ba', className]}
   role="img"
-  aria-label="Alertas como sitio caído, correo en spam o dominio a nombre de otro, que el escudo de ResguardaIt resuelve una por una."
+  aria-label="Alertas como sitio caído, correo en spam o dominio a nombre de otro, que el escudo de ResguardaIT resuelve una por una."
   data-brand-animation
 >
   <div class="stage">
@@ -40,15 +41,15 @@ const alerts = [
       <i class="glow flash"></i>
       <i class="glow halo"></i>
       <i class="glow halo"></i>
-      <svg class="ghost" viewBox="3 1 26 30"><path d={SHIELD}></path></svg>
-      <svg class="fill" viewBox="3 1 26 30"><path d={SHIELD}></path></svg>
-      <svg class="edge" viewBox="3 1 26 30"><path d={SHIELD}></path></svg>
-      <svg class="check" viewBox="3 1 26 30"><path d={CHECK}></path></svg>
+      <svg class="ghost" viewBox="1.5 0.5 27 33"><path d={SHIELD}></path></svg>
+      <svg class="fill" viewBox="1.5 0.5 27 33"><path d={SHIELD}></path></svg>
+      <svg class="edge" viewBox="1.5 0.5 27 33"><path d={SHIELD}></path></svg>
+      <svg class="letter" viewBox="1.5 0.5 27 33"><path d={LETTER}></path></svg>
     </div>
 
     {
       alerts.map((a, i) => (
-        <div class="chip" style={`--x:${a.x};--y:${a.y};--r:${a.r}deg;--i:${i}`}>
+        <div class="chip" style={`--x:${a.x};--y:${a.y};--i:${i}`}>
           <div class="chip-in">
             <div class="face bad">
               <i class="ic" />
@@ -72,12 +73,12 @@ const alerts = [
 </div>
 
 <style>
-  /* Estado base = ilustración resuelta (escudo activo y tarjetas en azul).
+  /* Estado base = ilustración resuelta (escudo activo y tarjetas en verde).
      Los keyframes describen el ciclo completo; los porcentajes son segundos / 9.6. */
   .ba {
-    --brand: var(--color-brand-500, #0ea5e9);
-    --brand-hi: var(--color-brand-400, #38bdf8);
-    --brand-pale: var(--color-brand-300, #7dd3fc);
+    --brand: var(--color-brand);
+    --brand-hi: var(--color-brand);
+    --brand-pale: var(--color-brand-light);
     --alert: #fb7185;
     --t: 9.6s;
     --play: running;
@@ -127,12 +128,12 @@ const alerts = [
   }
   .aura {
     inset: -45%;
-    background: radial-gradient(circle, rgb(14 165 233 / 0.3), rgb(14 165 233 / 0) 65%);
+    background: radial-gradient(circle, rgb(23 184 152 / 0.3), rgb(23 184 152 / 0) 65%);
     animation: ba-aura var(--t) linear infinite both;
   }
   .flash {
     inset: -70%;
-    background: radial-gradient(circle, rgb(56 189 248 / 0.5), rgb(56 189 248 / 0) 62%);
+    background: radial-gradient(circle, rgb(23 184 152 / 0.5), rgb(23 184 152 / 0) 62%);
     opacity: 0;
     animation: ba-flash var(--t) linear infinite both;
   }
@@ -168,7 +169,7 @@ const alerts = [
     fill: var(--brand);
   }
   .edge path {
-    --len: 84.6; /* longitud del contorno (84.02) con margen */
+    --len: 92.1; /* longitud del contorno (91.54) con margen */
     fill: none;
     stroke: var(--brand-hi);
     stroke-width: 0.8;
@@ -177,15 +178,10 @@ const alerts = [
     opacity: 0;
     animation: ba-edge var(--t) linear infinite both;
   }
-  .check path {
-    --len: 16.2; /* longitud de la palomita (15.56) con margen */
-    fill: none;
-    stroke: #fff;
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: var(--len);
-    animation: ba-check var(--t) linear infinite both;
+  .letter path {
+    fill: #fff;
+    transform-origin: 50% 50%;
+    animation: ba-letter var(--t) linear infinite both;
   }
 
   /* ---------- tarjetas ---------- */
@@ -193,8 +189,7 @@ const alerts = [
     position: absolute;
     left: 50%;
     top: calc(var(--u) * 47);
-    transform: translate(-50%, -50%) translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)))
-      rotate(var(--r));
+    transform: translate(-50%, -50%) translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)));
   }
   .chip-in {
     display: grid;
@@ -211,7 +206,7 @@ const alerts = [
     padding: calc(var(--u) * 1.9) calc(var(--u) * 3.4) calc(var(--u) * 2) calc(var(--u) * 2.6);
     border: 1px solid;
     border-radius: calc(var(--u) * 2.8);
-    background: rgb(13 20 36 / 0.94);
+    background: rgb(20 27 50 / 0.96);
     box-shadow: 0 calc(var(--u) * 1.6) calc(var(--u) * 4.5) rgb(2 6 23 / 0.55);
     text-align: left;
     white-space: nowrap;
@@ -266,15 +261,15 @@ const alerts = [
     color: var(--alert);
   }
   .good {
-    border-color: rgb(56 189 248 / 0.55);
+    border-color: rgb(23 184 152 / 0.55);
     box-shadow:
-      0 0 0 1px rgb(56 189 248 / 0.12),
-      0 calc(var(--u) * 1.6) calc(var(--u) * 5) rgb(14 165 233 / 0.25);
+      0 0 0 1px rgb(23 184 152 / 0.12),
+      0 calc(var(--u) * 1.6) calc(var(--u) * 5) rgb(23 184 152 / 0.25);
     animation: ba-good var(--t) linear infinite both;
     animation-delay: calc(var(--i) * 0.13s);
   }
   .good .ic {
-    background: rgb(14 165 233 / 0.18);
+    background: rgb(23 184 152 / 0.18);
     color: var(--brand-hi);
   }
   .good .ic svg {
@@ -299,7 +294,7 @@ const alerts = [
   .ghost path,
   .fill,
   .edge path,
-  .check path,
+  .letter path,
   .chip-in,
   .bad,
   .bad .ic::after,
@@ -335,11 +330,10 @@ const alerts = [
     39.58%, 92.71% { opacity: 1; transform: scale(1); }
     98.96%, 100% { opacity: 0; transform: scale(1); }
   }
-  @keyframes ba-check {
-    0%, 37.71% { stroke-dashoffset: var(--len); opacity: 0; }
-    37.8% { stroke-dashoffset: var(--len); opacity: 1; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-    42.92%, 92.71% { stroke-dashoffset: 0; opacity: 1; }
-    98.96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+  @keyframes ba-letter {
+    0%, 37.7% { opacity: 0; transform: scale(0.7); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    42.92%, 92.71% { opacity: 1; transform: scale(1); }
+    98.96%, 100% { opacity: 0; transform: scale(1); }
   }
   @keyframes ba-flash {
     0%, 33.33% { opacity: 0; transform: scale(0.6); }

@@ -1,6 +1,6 @@
-# ResguardaIt.lat
+# ResguardaIT.lat
 
-Sitio web de ResguardaIt construido con **Astro 5 + Tailwind CSS 4**, desplegado en **Cloudflare Pages**.
+Sitio web de ResguardaIT construido con **Astro 5 + Tailwind CSS 4**, desplegado en **Cloudflare Pages**.
 
 ---
 
@@ -9,38 +9,19 @@ Sitio web de ResguardaIt construido con **Astro 5 + Tailwind CSS 4**, desplegado
 ```
 resguardait/
 ├── public/                 # Archivos estáticos (se copian tal cual)
-│   ├── animacion/
-│   │   └── index.html      # Animación de marca completa  →  /animacion/
-│   ├── favicon.svg
-│   └── robots.txt
+│   ├── animacion/          # Animación de marca independiente
+│   ├── favicon.svg         # ⭐ Escudo de la marca (también lo usa Logo.astro)
+│   ├── og.png              # Imagen al compartir el enlace
+│   └── _redirects          # Direcciones antiguas
 ├── src/
-│   ├── components/         # Piezas reutilizables de UI
-│   │   ├── BrandAnimation.astro    # Animación del hero (solo CSS)
-│   │   ├── CTA.astro
-│   │   ├── Footer.astro
-│   │   ├── Header.astro
-│   │   ├── Icon.astro
-│   │   ├── PricingCard.astro
-│   │   ├── Section.astro
-│   │   └── ServiceCard.astro
-│   ├── layouts/            # Plantillas de página
-│   │   ├── BaseLayout.astro    # HTML base + SEO + header/footer
-│   │   └── BlogPost.astro      # Plantilla de artículo
-│   ├── content/
-│   │   └── blog/           # Artículos en Markdown
+│   ├── components/         # Header, Footer, Logo, Plans, Comparison, Steps, CTA…
+│   ├── layouts/            # BaseLayout (HTML + SEO) y BlogPost
+│   ├── content/blog/       # Artículos en Markdown
 │   ├── pages/              # Cada archivo = una URL
-│   │   ├── index.astro         →  /
-│   │   ├── servicios.astro     →  /servicios
-│   │   ├── precios.astro       →  /precios
-│   │   ├── casos.astro         →  /casos
-│   │   ├── contacto.astro      →  /contacto
-│   │   ├── 404.astro           →  /404
-│   │   └── blog/
-│   │       ├── index.astro     →  /blog
-│   │       └── [...slug].astro →  /blog/mi-articulo
-│   ├── styles/global.css   # Tailwind + variables de marca
+│   ├── styles/global.css   # Colores y tipografías de la marca
 │   ├── content.config.ts   # Esquema del blog
-│   └── consts.ts           # ⭐ Textos, servicios, planes y casos
+│   ├── date.ts             # Formato de fechas del blog
+│   └── consts.ts           # ⭐ Textos, pólizas, precios, servicios y contacto
 ├── astro.config.mjs
 ├── package.json
 ├── tsconfig.json
@@ -64,13 +45,12 @@ npm run preview   # previsualiza el build
 
 ---
 
-## Antes de publicar
+## Marca
 
-- [ ] `src/consts.ts` → correo real, WhatsApp y precios de los planes
-- [ ] `src/pages/contacto.astro` → reemplazar `https://formspree.io/f/TU_ID` por tu endpoint real
-- [ ] `src/pages/casos.astro` → sustituir los casos de ejemplo por clientes reales
-- [ ] `public/favicon.svg` → tu logo definitivo
-- [ ] Añadir una imagen `og-image.png` en `public/` y referenciarla en `BaseLayout.astro`
+- Nombre: **ResguardaIT**, con IT en mayúsculas y sin espacio.
+- Verde `#17B898` (con texto oscuro encima) y verde oscuro `#0F7D68` (fondos con texto blanco y texto verde sobre blanco).
+- Fondo oscuro `#090C17`, paneles `#141B32`.
+- Títulos en Sora, texto en IBM Plex Sans, cifras pequeñas en IBM Plex Mono.
 
 ---
 
@@ -155,13 +135,16 @@ Crea el archivo en `src/pages/`. Por ejemplo `src/pages/nosotros.astro`:
 ```astro
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Section from '@/components/Section.astro';
+import PageHead from '@/components/PageHead.astro';
 ---
 
 <BaseLayout title="Nosotros" description="Quiénes somos.">
-  <Section title="Nosotros">
-    <p class="mt-6">Contenido…</p>
-  </Section>
+  <PageHead title="Nosotros" text="Quiénes somos." />
+  <section>
+    <div class="wrap sec">
+      <p>Contenido…</p>
+    </div>
+  </section>
 </BaseLayout>
 ```
 
