@@ -2,7 +2,7 @@
 /**
  * BORRADOR pendiente de revisión legal. Describe lo que el sitio hace de verdad: si el
  * formulario de contacto cambia de campos o de proveedor, este texto debe cambiar también.
- * Con LEGAL.draft en true (src/consts.ts) muestra la nota de borrador y no se indexa.
+ * Con LEGAL.draft en true (src/consts.ts) la página no se indexa; el texto no menciona que es borrador, por decisión de Rubén.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHead from '@/components/PageHead.astro';
@@ -22,14 +22,6 @@ const mail = `mailto:${SITE.email}`;
   />
   <div class="wrap py-16 sm:py-20">
     <div class="prose-custom max-w-[44rem]">
-      {
-        LEGAL.draft && (
-          <blockquote>
-            <strong>Borrador en revisión.</strong> Este aviso está pendiente de revisión legal y su texto puede
-            cambiar antes de la versión definitiva.
-          </blockquote>
-        )
-      }
       <p>Última actualización: {LEGAL.updated}.</p>
 
       <h2>Responsable</h2>
